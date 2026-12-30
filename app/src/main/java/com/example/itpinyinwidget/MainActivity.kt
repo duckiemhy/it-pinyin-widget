@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+                requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 1)
         val repo = VocabRepository(this)
         RotateWidgetWorker.schedule(this, repo.getIntervalMinutes())
         setContent { MaterialTheme { Surface(Modifier.fillMaxSize()) { Screen(repo) } } }
@@ -32,6 +33,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         version++
+                PinyinWidgetReceiver.refreshAll(this)
     }
 
     private fun changed() {
