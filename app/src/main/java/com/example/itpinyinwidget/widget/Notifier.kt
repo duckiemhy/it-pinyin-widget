@@ -55,9 +55,6 @@ object Notifier {
             .setDeleteIntent(dismissed)
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .addAction(0, "Đã thuộc", action(PinyinWidgetReceiver.ACTION_KNOWN))
-            .addAction(0, "Ẩn", action(PinyinWidgetReceiver.ACTION_HIDE))
-            .addAction(0, "Đổi", action(PinyinWidgetReceiver.ACTION_NEXT))
             .build()
         manager.notify(1, notification)
     }
