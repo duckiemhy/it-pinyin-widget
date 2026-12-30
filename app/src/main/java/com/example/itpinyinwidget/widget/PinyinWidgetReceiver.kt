@@ -51,6 +51,8 @@ class PinyinWidgetReceiver : AppWidgetProvider() {
         }
 
         fun updateWidgets(context: Context, manager: AppWidgetManager, ids: IntArray) {
+                        Notifier.show(context)
+            if (ids.isEmpty()) return
             if (ids.isEmpty()) return
             val item = VocabRepository(context).getCurrentItem()
             val views = RemoteViews(context.packageName, R.layout.widget_pinyin)
